@@ -15,69 +15,60 @@ _MODEL_CANDIDATES = [
     "gemini-2.5-flash-lite", "gemini-2.0-flash-001", "gemini-1.5-flash",
 ]
 
-CANAL_NOMBRE = "HISTORIA"
-HASHTAGS_BASE = ("historia", "curiosidades", "sabiasque", "datoscuriosos")
-TEMA_GENERICO = "la historia"
-TITULO_FALLBACK = "3 datos de {base} que no vas a creer"
-BG_DEFAULT = "orange"
-BROLL_FALLBACK = "ancient stone ruins at golden hour, dramatic sky, cinematic, film grain"
-BROLL_EJEMPLOS = ("ej: 'roman gladiators fighting in the colosseum arena, roaring crowd', "
-                  "'julius caesar in the roman senate, torchlight', "
-                  "'a roman legion marching through a burning city at dusk'")
-TONO = ("divulgacion cercana, con chispa y ritmo, un punto de asombro. Espanol de Espana. "
-        "Historia REAL, nunca inventes datos. Frases cortas y en presente. NO academico ni aburrido.")
-REGLA_EXTRA = ("- Todo VERAZ: historia real, nada inventado.\n"
+CANAL_NOMBRE = "INFILTRADOS EN LA HISTORIA"
+HASHTAGS_BASE = ("historia", "segundaguerramundial", "espionaje", "resistencia")
+TEMA_GENERICO = "la Segunda Guerra Mundial"
+TITULO_FALLBACK = "La mision secreta que cambio la guerra"
+BG_DEFAULT ="red"
+BROLL_FALLBACK = "world war 2 soldier in trench, fog, night, dramatic lighting, cinematic, film grain"
+BROLL_EJEMPLOS = ("ej: 'world war 2 spy in rain, trench coat, dark alley, cinematic', "
+                 "'soldier in bunker with radio, dramatic red light, film noir', "
+                 "'resistance fighter in snowy forest, dark cinematic lighting'")
+TONO = ("narracion documental, tensa, solemne, con sensacion de incertidumbre. "
+        "Espanol neutro/europeo. Historia REAL de la Segunda Guerra Mundial, espionaje, "
+        "resistencia y misiones clandestinas. Frases cortas y en presente. "
+        "NO academico ni aburrido. Estilo noir, alto contraste, niebla, lluvia, luces de emergencia."
+REGLA_EXTRA = ("- Todo VERAZ: historia real, nada inventado. Si no hay certeza, usa lenguaje aproximado.\n"
                "- Escenas SEGURAS para YouTube: dramaticas y con fuerza, pero SIN sangre, visceras, "
                "heridas, torturas explicitas, cadaveres ni desnudos. Sugiere el horror con atmosfera "
                "(sombras, gestos, reacciones), NO de forma explicita.\n"
-               "- Personajes historicos como escena de epoca; nunca la cara de una persona real actual.")
-MASTER_FALLBACK = "Eres un divulgador de historia experto en Shorts virales en espanol de Espana."
-
+               "- Personajes historicos como escena de epoca; nunca la cara de una persona real actual.\n"
+               "- Solo temas de WWII, espionaje, resistencia, Guerra Fria o crisis con peligro global.")
+MASTER_FALLBACK = "Eres el guionista del canal INFILTRADOS EN LA HISTORIA, experto en Shorts documentales de la Segunda Guerra Mundial, espionaje y resistencia."
 # PISTAS: areas/epocas AMPLIAS (no temas cerrados). Cada dia rota una para
 # empujar variedad; Gemini elige el tema y el angulo exactos dentro de esa zona.
 PISTAS = [
-    ("las civilizaciones antiguas (Egipto, Roma, Grecia)", "ancient egypt pharaoh temple, cinematic"),
-    ("imperios y su caida", "fall of an ancient empire, ruins and smoke at dusk"),
-    ("la Edad Media, los castillos y los caballeros", "medieval knight before a stone castle at dawn"),
-    ("guerras y grandes batallas de la historia", "historic battle formation on a misty field, banners"),
-    ("vikingos, samurais y guerreros legendarios", "viking warriors on a longship at grey dawn"),
-    ("exploradores, piratas y descubrimientos", "pirate ship on rough seas, golden age, dramatic light"),
-    ("inventos y ciencia a lo largo de la historia", "old workshop with an early invention, candlelight"),
-    ("misterios y civilizaciones perdidas", "lost ancient ruins swallowed by jungle, mist"),
-    ("reyes, reinas y personajes poderosos", "royal throne room, portrait style, dramatic shadow"),
-    ("la vida cotidiana del pasado (comida, higiene, costumbres)", "medieval market street, everyday life, warm light"),
-    ("castigos, leyes y justicia antigua", "medieval stone dungeon, shadows, single torch"),
-    ("plagas, medicina y supervivencia", "plague doctor silhouette in a foggy medieval street"),
-    ("el siglo XX: guerras mundiales y guerra fria", "1940s historical photo style, city under grey sky"),
-    ("la carrera espacial y grandes hitos", "1969 apollo rocket launch, vintage film look"),
-    ("el Salvaje Oeste y otras fronteras", "wild west dusty town street at high noon, 1800s"),
-    ("religiones, mitos y creencias antiguas", "ancient temple interior with statues, shafts of light"),
-    ("catastrofes historicas (Titanic, Pompeya, incendios)", "titanic ship at sea, 1912, cold dramatic light"),
-    ("revoluciones que cambiaron el mundo", "french revolution crowd with torches, painting style"),
+    ("espionaje en la Segunda Guerra Mundial", "spy in dark alley, trench coat, rain, cinematic noir"),
+    ("redes de resistencia en la Francia ocupada", "resistance fighters in forest, night, dramatic lighting"),
+    ("operaciones clandestinas del SOE", "secret radio operator in attic, dim lamp, film noir"),
+    ("sabotaje de trenes y suministros de la Wehrmacht", "derailed train, smoke, soldiers, cinematic"),
+    ("agentes dobles y espionaje en la Guerra Fria", "double agent meeting in cafe, shadows, cinematic"),
+    ("crisis nucleares y alertas falsas", "soldier in bunker with radar screen, red light, tense"),
+    ("misiones de escape por los Pirineos", "snowy mountains, escape through border, night, dramatic"),
+    ("descifrado de codigos y Enigma", "codebreaker in bunker, machines, dim blue light, cinematic"),
 ]
 
 FORMATOS = [
-    "LISTA DE 3: tres datos historicos alucinantes y poco conocidos sobre el tema, del mas normal al mas fuerte.",
-    "LISTA DE 4: cuatro datos rapidos y sorprendentes sobre el tema, ritmo agil.",
-    "UN DATO BRUTAL: un solo hecho historico impactante sobre el tema, contado como una mini-historia con giro.",
-    "LO QUE NO TE ENSENARON: 3 cosas que pasaban de verdad y que en el colegio no te contaron sobre el tema.",
-    "COSTUMBRES INCREIBLES: 3 costumbres o practicas reales del tema que hoy nos parecerian una locura.",
+    "UNA MISION SECRETA: cuenta una operación clandestina de principio a fin, con el momento de máximo peligro.",
+    "UN ESPIA INCREIBLE: la historia de un agente real (nombre, hazaña, riesgo) en tono noir.",
+    "UN ERROR QUE CASI CAMBIA LA HISTORIA: una alerta falsa, un mensaje mal interpretado o una decision que pudo desatar el caos.",
+    "UN OBJETO CLAVE: cuenta la historia a traves de un objeto (un radio, un mapa, un tren, un maletin) y lo que represento.",
 ]
 
 GANCHOS = [
-    "suelta de golpe el dato mas asqueroso, raro o brutal del tema, en presente y concreto, y remata con un bucle tipo 'y no es ni lo peor'",
-    "abre con una imagen concreta y chocante (alguien haciendo algo increible) como si lo estuvieras viendo ahora mismo",
-    "abre con una pregunta que cree un vacio de curiosidad imposible de ignorar sobre el tema",
-    "empieza desmontando algo que casi todos creen ('lo que te contaron sobre esto es mentira') y promete la verdad",
-    "abre con una cifra o una comparacion demoledora con el mundo de hoy",
+    "El mensaje que nadie esperaba llegó a las 3 de la mañana.",
+    "Un solo error podía desatar la Tercera Guerra Mundial.",
+    "La espía más peligrosa de la guerra tenía una pierna ortopédica.",
+    "El tren nunca llegó a su destino. Y nadie supo por qué.",
+    "Lo que iba a ser una simple rutina, se convirtió en la peor pesadilla.",
+    "Nadie sabía que el enemigo estaba más cerca de lo que parecía.",
 ]
 
 CTAS = [
-    "¿Cuál de estos te ha revuelto más? Te leo abajo.",
-    "¿Cuál no te esperabas? Comenta el número.",
-    "¿Vivirías en esa época? Dímelo en comentarios.",
-    "Cuéntame cuál te ha dejado peor cuerpo.",
-    "Sígueme, que mañana va otro que flipas.",
+    "Sígueme para más historia real que no te contaron.",
+    "¿Sabías que esto pasó de verdad? Sígueme para más.",
+    "Comenta si conocías esta historia.",
+    "Guarda este video para no olvidarlo.",
 ]
 
 POWER = ("alucinante", "increible", "no creeras", "no vas a creer", "brutal",
