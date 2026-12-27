@@ -19,7 +19,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Generar el video del dia
         env:
-          TTS_ENGINE: eleven
+          TTS_ENGINE: edge
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVEN_VOICE_ID: "y6WtESLj18d0diFRruBs"
           ELEVEN_MODEL: eleven_flash_v2_5
